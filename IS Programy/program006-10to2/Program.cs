@@ -1,4 +1,8 @@
-﻿string again = "a";
+﻿using System;
+using System.Runtime.CompilerServices;
+using System.Threading;
+
+string again = "a";
 
 // Řídící cyklus programu
 while(again.ToLower() == "a" )
@@ -6,9 +10,9 @@ while(again.ToLower() == "a" )
     Console.Clear();
 
     // Hlavička programu
-    Console.WriteLine("************************************");
-    Console.WriteLine("*** Generátor - max, min, hodiny ***");
-    Console.WriteLine("************************************");
+    Console.WriteLine("*************************************");
+    Console.WriteLine("****** Přepis čísla do binárky ******");
+    Console.WriteLine("*************************************");
     Console.WriteLine();
 
     //Vstup počáteční hodnoty
@@ -91,40 +95,43 @@ while(again.ToLower() == "a" )
     Console.WriteLine("==========================");
     Console.WriteLine();
 
-    if (max >= 3)
+    // převod maxima do binární/dvojkové soustavy
+
+    // ošetření speciálních případů
+
+    if(max == 0)
     {
-       for(int i = 0; i < max ; i++)
-        {
-            int spaces = 0;
-            int stars = 0;
-            if(i < max / 2)
-            {
-                spaces = i;
-                stars = max - (2 * i);
-            }
-            else
-            {
-                
-            }
-
-            for(int sp = 0; sp < spaces; sp++)
-            {
-                Console.Write(" ");
-            }
-
-            for(int st = 0; st < stars; st++)
-            {
-                Console.Write("*");
-            }
-
-            Console.WriteLine();
-        }
+        Console.WriteLine("Binární zápis maxima: 0");
     }
-
+    else if(max < 0)
+    {
+        Console.WriteLine("Číslo je záporné - nebudeme řešit.");
+    }
     else
     {
-        Console.WriteLine("Maximum je menší než 3. Obrazec se nevykreslí.");
+        // pracovní proměnná - abycom si nepřepsali hodnotu max
+        int tempMax = max;
+
+        int[] remainders = new int[32]; // pole pro uložení zbytků
+
+        int count = 0; // počítadlo bitů
+
+        while(tempMax > 0)
+        {
+            remainders[count] = tempMax % 2;
+            tempMax /= 2;
+            count++;
+        }
+
+        // výpis zbytků opačně
+        for (int i = count - 1; i >= 0; i--)
+        {
+            Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
     }
+
+
 
     Console.WriteLine();
     // dotaz směrem k uživateli na opakování
